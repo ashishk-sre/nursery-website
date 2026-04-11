@@ -1,140 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agrivyx Farms</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrivyx Farms – Fresh Plants Delivered</title>
+<meta name="description" content="Buy fresh indoor and outdoor plants in Delhi NCR. Same-day delivery. Order via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a5e2a;
+  --green-mid:#2e7d32;
+  --green-light:#e8f5e9;
+  --green-accent:#66bb6a;
+  --cream:#faf8f3;
+  --text:#1c1c1a;
+  --muted:#5a5a55;
+  --border:#d8d4c8;
+  --card:#ffffff;
+  --wa:#25D366;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);font-size:15px;line-height:1.6}
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f5f5f5;
-    }
+/* NAV */
+nav{background:var(--green);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;color:#fff;font-size:20px;letter-spacing:0.5px;text-decoration:none}
+.nav-logo span{color:var(--green-accent)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
 
-    header {
-      background: linear-gradient(to right, #2e7d32, #66bb6a);
-      color: white;
-      padding: 20px;
-      text-align: center;
-    }
+/* HERO */
+.hero{background:var(--green);padding:70px 2rem 90px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 15% 85%,rgba(102,187,106,0.18) 0%,transparent 50%),radial-gradient(circle at 85% 15%,rgba(102,187,106,0.12) 0%,transparent 50%);pointer-events:none}
+.hero-content{position:relative}
+.hero-tag{display:inline-block;background:rgba(102,187,106,0.2);color:var(--green-accent);border:1px solid rgba(102,187,106,0.4);padding:5px 16px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(34px,5vw,58px);font-weight:700;line-height:1.15;margin-bottom:18px}
+.hero h1 em{color:var(--green-accent);font-style:normal}
+.hero p{color:rgba(255,255,255,0.72);font-size:16px;max-width:480px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green-accent);color:var(--green);padding:13px 26px;border-radius:8px;text-decoration:none;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s}
+.btn-primary:hover{background:#81c784}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);padding:13px 26px;border-radius:8px;text-decoration:none;font-size:14px;transition:border-color 0.2s,color 0.2s}
+.btn-outline:hover{border-color:#fff;color:#fff}
 
-    .hero {
-      text-align: center;
-      padding: 40px;
-      background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') no-repeat center/cover;
-      color: white;
-    }
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid var(--border)}
+.stat{padding:22px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:30px;color:var(--green-mid);font-weight:700;line-height:1}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px}
 
-    .hero h1 {
-      font-size: 40px;
-    }
+/* FILTER */
+.filter-bar{padding:32px 2rem 4px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.filter-btn{padding:8px 20px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
 
-    .section {
-      padding: 20px;
-    }
+/* SECTION */
+.section{padding:36px 2rem 48px}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:28px}
 
-    .section h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+/* PLANT GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.09)}
+.card-img{width:100%;height:190px;object-fit:cover;display:block}
+.card-img-placeholder{width:100%;height:190px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.card-body{padding:16px}
+.card-badge{display:inline-block;background:var(--green-light);color:var(--green-mid);font-size:11px;padding:2px 10px;border-radius:10px;margin-bottom:10px;font-weight:500}
+.card-name{font-weight:500;font-size:16px;margin-bottom:5px}
+.card-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-family:'Playfair Display',serif;font-size:20px;color:var(--green-mid);font-weight:700}
+.card-price span{font-size:12px;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif}
+.order-btn{background:var(--wa);color:#fff;border:none;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s;font-family:'DM Sans',sans-serif}
+.order-btn:hover{background:#1eb852}
+.order-btn svg{width:14px;height:14px;fill:#fff;flex-shrink:0}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+/* WHY */
+.why{background:var(--green);padding:56px 2rem;text-align:center}
+.why h2{font-family:'Playfair Display',serif;color:#fff;font-size:30px;margin-bottom:8px}
+.why-sub{color:rgba(255,255,255,0.65);font-size:14px;margin-bottom:36px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:860px;margin:0 auto}
+.why-card{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:22px 18px;text-align:center}
+.why-icon{font-size:30px;margin-bottom:12px}
+.why-title{color:#fff;font-weight:500;font-size:14px;margin-bottom:6px}
+.why-text{color:rgba(255,255,255,0.58);font-size:12px;line-height:1.6}
 
-    .card {
-      background: white;
-      border-radius: 10px;
-      padding: 15px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
+/* TIPS */
+.tips{padding:48px 2rem;background:#fff}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.tip-card{border:1px solid var(--border);border-radius:12px;padding:20px}
+.tip-num{font-family:'Playfair Display',serif;font-size:36px;color:#e8f5e9;font-weight:700;line-height:1}
+.tip-title{font-weight:500;margin:8px 0 5px;font-size:15px}
+.tip-text{font-size:13px;color:var(--muted);line-height:1.6}
 
-    .card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
+/* CONTACT */
+.contact{background:var(--cream);padding:48px 2rem;border-top:1px solid var(--border)}
+.contact-inner{max-width:560px;margin:0 auto;text-align:center}
+.contact h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+.contact p{color:var(--muted);font-size:14px;margin-bottom:28px}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.contact-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.contact-card-icon{font-size:24px;margin-bottom:8px}
+.contact-card-label{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.contact-card-val{font-weight:500;font-size:14px;color:var(--text)}
+.wa-big{display:inline-flex;align-items:center;gap:12px;background:var(--wa);color:#fff;padding:15px 32px;border-radius:10px;text-decoration:none;font-weight:500;font-size:16px;transition:background 0.2s}
+.wa-big:hover{background:#1eb852}
+.wa-big svg{width:22px;height:22px;fill:#fff}
 
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 15px;
-      background: #2e7d32;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-    }
+/* FOOTER */
+footer{background:var(--green);color:rgba(255,255,255,0.55);text-align:center;padding:18px;font-size:12px}
+footer strong{color:rgba(255,255,255,0.85)}
 
-    footer {
-      background: #2e7d32;
-      color: white;
-      text-align: center;
-      padding: 15px;
-    }
-  </style>
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav{padding:0 1rem}
+  .nav-links{gap:14px}
+  .hero{padding:50px 1rem 60px}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+  .section,.tips,.contact{padding:32px 1rem}
+  .filter-bar{padding:24px 1rem 4px}
+  .contact-cards{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
 
-<header>
-  <h1>🌿 Agrivyx Farms</h1>
-  <p>Smart Farming for a Greener Future</p>
-</header>
-
-<div class="hero">
-  <h1>Fresh Plants Delivered to Your Door 🌱</h1>
-  <p>Indoor • Outdoor • Gardening Solutions</p>
-</div>
-
-<div class="section">
-  <h2>🌿 Indoor Plants</h2>
-  <div class="grid">
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1598880940948-5b2d0d3f0a6e">
-      <h3>Money Plant</h3>
-      <p>₹150</p>
-      <a class="btn" href="https://wa.me/919650088667?text=I%20want%20Money%20Plant">Order</a>
-    </div>
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1593691509543-c55fb32a68c5">
-      <h3>Snake Plant</h3>
-      <p>₹250</p>
-      <a class="btn" href="https://wa.me/919650088667?text=I%20want%20Snake%20Plant">Order</a>
-    </div>
-
+<nav>
+  <a class="nav-logo" href="#">Agrivyx <span>Farms</span></a>
+  <div class="nav-links">
+    <a href="#plants">Plants</a>
+    <a href="#why">Why us</a>
+    <a href="#tips">Care tips</a>
+    <a href="#contact">Contact</a>
   </div>
-</div>
+</nav>
 
-<div class="section">
-  <h2>🌳 Outdoor Plants</h2>
-  <div class="grid">
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
-      <h3>Areca Palm</h3>
-      <p>₹400</p>
-      <a class="btn" href="https://wa.me/919650088667?text=I%20want%20Areca%20Palm">Order</a>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Smart Farming &bull; Since 2024</div>
+    <h1>Fresh plants,<br>delivered to your <em>doorstep</em></h1>
+    <p>Handpicked indoor &amp; outdoor plants for every home and garden. Order via WhatsApp — same-day delivery available.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#plants">Browse plants</a>
+      <a class="btn-outline" href="#contact">Call us</a>
     </div>
-
   </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">200+</div><div class="stat-l">Plant varieties</div></div>
+  <div class="stat"><div class="stat-n">1,500+</div><div class="stat-l">Happy customers</div></div>
+  <div class="stat"><div class="stat-n">Same day</div><div class="stat-l">Delivery available</div></div>
 </div>
 
-<div class="section">
-  <h2>📞 Contact Us</h2>
-  <p style="text-align:center;">Call/WhatsApp: 919650088667</p>
-  <p style="text-align:center;">📍 Your City</p>
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterPlants('all',this)">All plants</button>
+  <button class="filter-btn" onclick="filterPlants('indoor',this)">Indoor</button>
+  <button class="filter-btn" onclick="filterPlants('outdoor',this)">Outdoor</button>
+  <button class="filter-btn" onclick="filterPlants('flowering',this)">Flowering</button>
+  <button class="filter-btn" onclick="filterPlants('succulents',this)">Succulents</button>
 </div>
+
+<section class="section" id="plants">
+  <div class="section-title">Our collection</div>
+  <div class="section-sub">All plants are healthy, well-rooted and ready to thrive in your space</div>
+  <div class="grid" id="plant-grid"></div>
+</section>
+
+<section class="why" id="why">
+  <h2>Why choose Agrivyx Farms?</h2>
+  <p class="why-sub">We're more than a nursery — we're your plant care partner</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌱</div>
+      <div class="why-title">Nursery-fresh plants</div>
+      <div class="why-text">Every plant comes straight from our farm, never via a middleman</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Same-day delivery</div>
+      <div class="why-text">Order before 12 PM and get your plants the same evening</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">7-day guarantee</div>
+      <div class="why-text">If your plant doesn't thrive, we'll replace it — no questions asked</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Expert advice</div>
+      <div class="why-text">Free care guidance via WhatsApp for every purchase</div>
+    </div>
+  </div>
+</section>
+
+<section class="tips" id="tips">
+  <div class="section-title">Plant care tips</div>
+  <div class="section-sub">Simple habits to keep your plants thriving</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div class="tip-title">Water wisely</div>
+      <div class="tip-text">Check the soil before watering. Most indoor plants prefer to dry out slightly between waterings to avoid root rot.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div class="tip-title">Light placement</div>
+      <div class="tip-text">Most plants love bright, indirect light. Avoid harsh afternoon sun unless they're sun-loving varieties.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div class="tip-title">Feed monthly</div>
+      <div class="tip-text">Use a balanced liquid fertiliser once a month during the growing season (March–October) for lush growth.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div class="tip-title">Repot annually</div>
+      <div class="tip-text">Give roots room to breathe. Move to a pot 1–2 inches larger each spring to encourage stronger growth.</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <h2>Get in touch</h2>
+    <p>Order via WhatsApp or give us a call — we're happy to help you find the perfect plant</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Call / WhatsApp</div>
+        <div class="contact-card-val">+91 96500 88667</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-val">Delhi NCR region</div>
+      </div>
+    </div>
+    <a class="wa-big" href="https://wa.me/919650088667?text=Hi%2C%20I%27d%20like%20to%20order%20plants%20from%20Agrivyx%20Farms">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
 
 <footer>
-  <p>© 2026 Agrivyx Farms</p>
+  &copy; 2026 <strong>Agrivyx Farms</strong> &mdash; Smart farming for a greener future &mdash; Delhi NCR
 </footer>
 
+<script>
+const PHONE = '919650088667';
+
+const plants = [
+  {name:'Money plant',      cat:'indoor',     price:150, fallback:'🪴', color:'#c8e6c9',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Epipremnum_aureum_31082012.jpg/400px-Epipremnum_aureum_31082012.jpg',
+   desc:'Low-maintenance air purifier. Thrives even in low light.',         badge:'Best seller'},
+  {name:'Snake plant',      cat:'indoor',     price:250, fallback:'🌿', color:'#dcedc8',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sansevieria_trifasciata_Prain.jpg/400px-Sansevieria_trifasciata_Prain.jpg',
+   desc:'Nearly indestructible. Perfect for beginners and busy homes.',    badge:'Popular'},
+  {name:'Peace lily',       cat:'indoor',     price:300, fallback:'🌸', color:'#f3e5f5',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Spathiphyllum_cochlearispathum_RTBG.jpg/400px-Spathiphyllum_cochlearispathum_RTBG.jpg',
+   desc:'Elegant white blooms, excellent air purifier.',                   badge:'Flowering'},
+  {name:'ZZ plant',         cat:'indoor',     price:350, fallback:'🌱', color:'#e8f5e9',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Zamioculcas_zamiifolia2.jpg/400px-Zamioculcas_zamiifolia2.jpg',
+   desc:'Glossy leaves, drought-tolerant. Absolutely zero fuss.',         badge:''},
+  {name:'Pothos',           cat:'indoor',     price:120, fallback:'🍃', color:'#d0f0c0',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Epipremnum_pinnatum_2.jpg/400px-Epipremnum_pinnatum_2.jpg',
+   desc:'Trailing vines — ideal for shelves, ledges and macramé hangers.',badge:''},
+  {name:'Areca palm',       cat:'outdoor',    price:400, fallback:'🌴', color:'#c8e6c9',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Dypsis_lutescens1.jpg/400px-Dypsis_lutescens1.jpg',
+   desc:'Tropical statement plant. Brings a resort feel to any garden.',  badge:''},
+  {name:'Bougainvillea',    cat:'outdoor',    price:280, fallback:'🌺', color:'#fce4ec',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Bougainvillea_glabra.jpg/400px-Bougainvillea_glabra.jpg',
+   desc:'Vibrant blooms in red, pink and purple. Fast grower.',           badge:'Flowering'},
+  {name:'Hibiscus',         cat:'outdoor',    price:220, fallback:'🌻', color:'#fff9c4',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Hibiscus_rosa-sinensis.jpg/400px-Hibiscus_rosa-sinensis.jpg',
+   desc:'Classic Indian garden flower. Blooms prolifically year-round.',  badge:'Flowering'},
+  {name:'Cactus mix',       cat:'succulents', price:99,  fallback:'🌵', color:'#f1f8e9',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cactus_family_at_California_Academy_of_Sciences.jpg/400px-Cactus_family_at_California_Academy_of_Sciences.jpg',
+   desc:'Assorted desert beauties. Water once a week — that\'s it.',     badge:'Low water'},
+  {name:'Echeveria',        cat:'succulents', price:180, fallback:'🌼', color:'#fce4ec',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Echeveria_also_known_as_Rose_Succulent.jpg/400px-Echeveria_also_known_as_Rose_Succulent.jpg',
+   desc:'Rosette succulent in stunning dusty-pink and sage tones.',      badge:''},
+  {name:'Aloe vera',        cat:'succulents', price:150, fallback:'💚', color:'#e8f5e9',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/400px-Aloe_vera_flower_inset.png',
+   desc:'Medicinal plant — the gel soothes burns, skin and more.',       badge:'Medicinal'},
+  {name:'Rose bush',        cat:'flowering',  price:320, fallback:'🌹', color:'#fce4ec',
+   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Rose_posterized.jpg/400px-Rose_posterized.jpg',
+   desc:'Classic fragrant roses in red, pink and white. Always loved.',  badge:'Fragrant'},
+];
+
+const WA_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+function waLink(name) {
+  return `https://wa.me/${PHONE}?text=Hi%2C%20I%20want%20to%20order%20${encodeURIComponent(name)}%20from%20Agrivyx%20Farms`;
+}
+
+function renderCards(filter) {
+  const grid = document.getElementById('plant-grid');
+  const filtered = filter === 'all' ? plants : plants.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="card">
+      <img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-img-placeholder" style="display:none;background:${p.color}">${p.fallback}</div>
+      <div class="card-body">
+        ${p.badge ? `<div class="card-badge">${p.badge}</div>` : ''}
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="card-price">₹${p.price} <span>/ plant</span></div>
+          <a class="order-btn" href="${waLink(p.name)}" target="_blank" rel="noopener">
+            ${WA_SVG} Order
+          </a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterPlants(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(cat);
+}
+
+renderCards('all');
+</script>
 </body>
 </html>
